@@ -1,38 +1,455 @@
-.App {
+/* App.css */
+
+/* Reset e configurações básicas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cor-primaria: #4a1c8c;    /* Roxo escuro */
+  --cor-secundaria: #6a0dad;   /* Roxo médio */
+  --cor-terciaria: #4169e1;    /* Azul royal */
+  --cor-destaque: #9370db;     /* Roxo médio claro */
+  --cor-texto: #2c2c2c;        /* Texto escuro para contraste */
+  --cor-texto-claro: #5a5a5a;
+  --cor-fundo: #ffffff;
+  --cor-fundo-claro: #f8f6ff;  /* Fundo claro com tom roxo muito suave */
+  --cor-borda: #d8c3f0;        /* Borda roxa clara */
+  --cor-erro: #d32f2f;
+  --cor-sucesso: #388e3c;
+  --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --tamanho-fonte-base: 1rem;
+  --espacamento-base: 1rem;
+  
+  /* Gradientes para mesclar azul e roxo */
+  --gradiente-principal: linear-gradient(135deg, #4a1c8c 0%, #4169e1 100%);
+  --gradiente-secundario: linear-gradient(135deg, #6a0dad 0%, #6495ed 100%);
+  --gradiente-card: linear-gradient(135deg, #f8f6ff 0%, #e6e6fa 100%);
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  font-size: var(--tamanho-fonte-base);
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+/* Links de pular navegação */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--gradiente-secundario);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+  transition: top 0.3s;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Cabeçalho */
+header {
+  background: var(--gradiente-principal);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(106, 13, 173, 0.3);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Navegação */
+nav {
+  background: var(--gradiente-secundario);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(106, 13, 173, 0.2);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 1rem 1.5rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  position: relative;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+  outline: 2px solid white;
+  transform: translateY(-2px);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: white;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+nav a:hover::after {
+  width: 80%;
+}
+
+/* Conteúdo principal */
+main {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--cor-fundo);
+}
+
+section {
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--gradiente-card);
+  box-shadow: 0 2px 8px rgba(106, 13, 173, 0.1);
+}
+
+h2 {
+  background: var(--gradiente-principal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--cor-borda);
+}
+
+h3 {
+  color: var(--cor-secundaria);
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--cor-texto);
+}
+
+/* Imagens */
+.imagem-container {
+  margin: 1.5rem 0;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.imagem-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(106, 13, 173, 0.2);
+  border: 2px solid var(--cor-borda);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Cards */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.card {
+  background: var(--gradiente-card);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(106, 13, 173, 0.15);
+  transition: all 0.3s ease;
+  border: 1px solid var(--cor-borda);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradiente-secundario);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(106, 13, 173, 0.25);
+}
+
+.card h3 {
+  color: var(--cor-primaria);
+  margin-top: 0;
+}
+
+.card p {
+  color: var(--cor-texto-claro);
+}
+
+.card button {
+  background: var(--gradiente-secundario);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.card button:hover,
+.card button:focus {
+  background: var(--gradiente-principal);
+  outline: 2px solid var(--cor-primaria);
+  transform: scale(1.05);
+}
+
+/* Formulário */
+form {
+  background: var(--gradiente-card);
+  padding: 1.5rem;
+  border-radius: 10px;
+  max-width: 600px;
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 4px 8px rgba(106, 13, 173, 0.1);
+}
+
+.campo-formulario {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.1);
+}
+
+.mensagem-erro {
+  display: block;
+  color: var(--cor-erro);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+button[type="submit"] {
+  background: var(--gradiente-principal);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+  background: var(--gradiente-secundario);
+  outline: 2px solid var(--cor-primaria);
+  transform: scale(1.02);
+}
+
+/* Mensagem de sucesso */
+.mensagem-sucesso {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border: 2px solid #4caf50;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+}
+
+.mensagem-sucesso p {
+  color: var(--cor-sucesso);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.mensagem-sucesso button {
+  background: var(--gradiente-secundario);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mensagem-sucesso button:hover {
+  background: var(--gradiente-principal);
+}
+
+/* Rodapé */
+footer {
+  background: var(--gradiente-principal);
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+footer p {
+  margin-bottom: 0.5rem;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Responsividade */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  
+  nav ul {
+    display: none;
+    flex-direction: column;
+  }
+  
+  nav ul.aberto {
+    display: flex;
+  }
+  
+  nav a {
+    padding: 0.8rem 1rem;
+  }
+  
+  main {
+    padding: 1rem 0.5rem;
+  }
+  
+  section {
+    padding: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.4rem;
+  }
+  
+  h3 {
+    font-size: 1.2rem;
+  }
+  
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Alto contraste para usuários que preferem */
+@media (prefers-contrast: high) {
+  :root {
+    --cor-texto: #000000;
+    --cor-texto-claro: #000000;
+    --cor-fundo: #ffffff;
+    --cor-borda: #000000;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .card {
+    border: 2px solid var(--cor-borda);
   }
+  
+  button, input, select, textarea {
+    border-width: 2px;
+  }
+}
+
+/* Redução de movimento para usuários que preferem */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  .card, nav a, button {
+    transition: none;
+  }
+}
+
+/* Foco visível para todos os elementos interativos */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+a:focus {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
 }
